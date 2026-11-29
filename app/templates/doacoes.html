@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block titulo %}Doações · Rede Solidária{% endblock %}
+{% block conteudo %}
+<h1>Doações e estoque</h1>
+
+<section class="formulario">
+  <h2>Registrar doação</h2>
+  <form method="post" action="/doacoes">
+    <label for="item">Item</label>
+    <input id="item" name="item" required>
+
+    <label for="categoria">Categoria</label>
+    <select id="categoria" name="categoria">
+      {% for categoria in categorias %}
+      <option value="{{ categoria }}">{{ categoria }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="quantidade">Quantidade</label>
+    <input id="quantidade" name="quantidade" type="number" min="1" value="1" required>
+
+    <label for="doador">Doador</label>
+    <input id="doador" name="doador">
+
+    <button type="submit">Registrar</button>
+  </form>
+</section>
+
+<section>
+  <h2>Estoque</h2>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Item</th>
+        <th scope="col">Categoria</th>
+        <th scope="col">Doado</th>
+        <th scope="col">Distribuído</th>
+        <th scope="col">Saldo</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for doacao in doacoes %}
+      <tr>
+        <td>{{ doacao.item }}</td>
+        <td>{{ doacao.categoria }}</td>
+        <td>{{ doacao.quantidade }}</td>
+        <td>{{ doacao.distribuido }}</td>
+        <td class="{% if doacao.estoque < 5 %}alerta{% endif %}">{{ doacao.estoque }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">Nenhuma doação registrada.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Resumo por categoria</h2>
+  <ul class="lista">
+    {% for linha in categorias_agrupadas %}
+    <li><strong>{{ linha.categoria }}</strong> · doado {{ linha.doado }} · distribuído {{ linha.distribuido }}</li>
+    {% else %}
+    <li>Sem dados.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

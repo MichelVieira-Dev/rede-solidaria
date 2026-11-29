@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block titulo %}Início · Rede Solidária{% endblock %}
+{% block conteudo %}
+<h1>Painel da associação</h1>
+<p class="subtitulo">Visão rápida do que precisa de atenção hoje.</p>
+
+<section class="cartoes" aria-label="Indicadores principais">
+  <article class="cartao">
+    <span class="rotulo">Famílias cadastradas</span>
+    <strong>{{ indicadores.familias_cadastradas }}</strong>
+  </article>
+  <article class="cartao">
+    <span class="rotulo">Famílias prioritárias</span>
+    <strong>{{ indicadores.familias_prioritarias }}</strong>
+  </article>
+  <article class="cartao">
+    <span class="rotulo">Itens em estoque crítico</span>
+    <strong>{{ indicadores.itens_em_estoque_critico }}</strong>
+  </article>
+  <article class="cartao">
+    <span class="rotulo">Atendimentos (30 dias)</span>
+    <strong>{{ indicadores.atendimentos_ultimos_30_dias }}</strong>
+  </article>
+</section>
+
+<section class="duas-colunas">
+  <div>
+    <h2>Famílias prioritárias</h2>
+    <ul class="lista">
+      {% for familia in familias %}
+      <li>
+        <strong>{{ familia.nome_responsavel }}</strong>
+        <span>{{ familia.bairro or "Bairro não informado" }}</span>
+        <span class="etiqueta">prioridade {{ familia.prioridade }}</span>
+      </li>
+      {% else %}
+      <li>Nenhuma família cadastrada ainda.</li>
+      {% endfor %}
+    </ul>
+    <a class="botao" href="/familias">Gerenciar famílias</a>
+  </div>
+
+  <div>
+    <h2>Últimas doações</h2>
+    <ul class="lista">
+      {% for doacao in doacoes %}
+      <li>
+        <strong>{{ doacao.item }}</strong>
+        <span>{{ doacao.quantidade }} un. · estoque {{ doacao.estoque }}</span>
+      </li>
+      {% else %}
+      <li>Nenhuma doação registrada ainda.</li>
+      {% endfor %}
+    </ul>
+    <a class="botao" href="/doacoes">Registrar doações</a>
+  </div>
+</section>
+{% endblock %}

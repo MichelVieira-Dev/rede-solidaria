@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block titulo %}Famílias · Rede Solidária{% endblock %}
+{% block conteudo %}
+<h1>Famílias atendidas</h1>
+
+<section class="formulario">
+  <h2>Cadastrar família</h2>
+  <form method="post" action="/familias">
+    <label for="nome_responsavel">Responsável</label>
+    <input id="nome_responsavel" name="nome_responsavel" required>
+
+    <label for="bairro">Bairro</label>
+    <input id="bairro" name="bairro">
+
+    <label for="telefone">Telefone</label>
+    <input id="telefone" name="telefone">
+
+    <label for="num_pessoas">Pessoas na família</label>
+    <input id="num_pessoas" name="num_pessoas" type="number" min="1" value="1" required>
+
+    <label for="criancas">Crianças</label>
+    <input id="criancas" name="criancas" type="number" min="0" value="0" required>
+
+    <button type="submit">Cadastrar</button>
+  </form>
+</section>
+
+<section>
+  <h2>Lista</h2>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Responsável</th>
+        <th scope="col">Bairro</th>
+        <th scope="col">Pessoas</th>
+        <th scope="col">Crianças</th>
+        <th scope="col">Dias sem atendimento</th>
+        <th scope="col">Prioridade</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for familia in familias %}
+      <tr>
+        <td>{{ familia.nome_responsavel }}</td>
+        <td>{{ familia.bairro or "—" }}</td>
+        <td>{{ familia.num_pessoas }}</td>
+        <td>{{ familia.criancas }}</td>
+        <td>{{ familia.dias_sem_atendimento if familia.dias_sem_atendimento < 999 else "nunca" }}</td>
+        <td><span class="etiqueta">prioridade {{ familia.prioridade }}</span></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">Nenhuma família cadastrada.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
