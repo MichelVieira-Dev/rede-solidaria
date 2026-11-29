@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block titulo %}Indicadores · Rede Solidária{% endblock %}
+{% block conteudo %}
+<h1>Indicadores de resultado</h1>
+
+<section class="cartoes" aria-label="Indicadores">
+  <article class="cartao">
+    <span class="rotulo">Famílias cadastradas</span>
+    <strong>{{ indicadores.familias_cadastradas }}</strong>
+  </article>
+  <article class="cartao">
+    <span class="rotulo">Famílias prioritárias</span>
+    <strong>{{ indicadores.familias_prioritarias }}</strong>
+  </article>
+  <article class="cartao">
+    <span class="rotulo">Registros completos</span>
+    <strong>{{ (indicadores.taxa_registros_completos * 100) | round(0) }}%</strong>
+  </article>
+  <article class="cartao">
+    <span class="rotulo">Estoque crítico</span>
+    <strong>{{ indicadores.itens_em_estoque_critico }}</strong>
+  </article>
+</section>
+
+<section>
+  <h2>Fila de prioridade</h2>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Família</th>
+        <th scope="col">Pessoas</th>
+        <th scope="col">Crianças</th>
+        <th scope="col">Prioridade</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for familia in familias %}
+      <tr>
+        <td>{{ familia.nome_responsavel }}</td>
+        <td>{{ familia.num_pessoas }}</td>
+        <td>{{ familia.criancas }}</td>
+        <td><span class="etiqueta">prioridade {{ familia.prioridade }}</span></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">Nenhuma família cadastrada.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Doações por categoria</h2>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Categoria</th>
+        <th scope="col">Doado</th>
+        <th scope="col">Distribuído</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for linha in por_categoria %}
+      <tr>
+        <td>{{ linha.categoria }}</td>
+        <td>{{ linha.doado }}</td>
+        <td>{{ linha.distribuido }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="3">Sem dados.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
