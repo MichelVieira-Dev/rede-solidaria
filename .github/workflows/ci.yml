@@ -31,7 +31,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Executar testes automatizados
-        run: pytest -q
+        run: python -m pytest -q
 
       - name: Subir a aplicação e verificar o endpoint de saúde
         run: |
