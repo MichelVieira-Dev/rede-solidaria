@@ -55,3 +55,32 @@ def test_soma_de_retiradas_respeita_estoque(conn):
         repositorio.criar_atendimento(conn, familia_id, doacao_id, 1, "Voluntário")
 
     assert repositorio.listar_doacoes(conn)[0]["estoque"] == 0
+
+
+def test_pagina_de_atendimentos_registra_entrega(client):
+    client.post(
+        "/familias",
+        data={
+            "nome_responsavel": "Maria",
+            "bairro": "Centro",
+            "telefone": "11 90000-0000",
+            "num_pessoas": "4",
+            "criancas": "2",
+        },
+        follow_redirects=True,
+    )
+    client.post(
+        "/doacoes",
+        data={"item": "Cesta básica", "categoria": "alimento", "quantidade": "6", "doador": "Mercado"},
+        follow_redirects=True,
+    )
+
+    resposta = client.post(
+        "/atendimentos",
+        data={"familia_id": "1", "doacao_id": "1", "quantidade": "2", "voluntario": "Ana Paula"},
+        follow_redirects=True,
+    )
+
+    assert resposta.status_code == 200
+    assert "Ana Paula" in resposta.text
+    assert "Cesta básica" in resposta.text

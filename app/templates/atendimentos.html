@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block titulo %}Atendimentos · Rede Solidária{% endblock %}
+{% block conteudo %}
+<h1>Atendimentos</h1>
+<p class="subtitulo">Registre a entrega de itens para uma família. O estoque é baixado automaticamente.</p>
+
+<section class="formulario">
+  <h2>Novo atendimento</h2>
+  <form method="post" action="/atendimentos">
+    <label for="familia_id">Família</label>
+    <select id="familia_id" name="familia_id" required>
+      {% for familia in familias %}
+      <option value="{{ familia.id }}">{{ familia.nome_responsavel }} · prioridade {{ familia.prioridade }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="doacao_id">Item doado</label>
+    <select id="doacao_id" name="doacao_id" required>
+      {% for doacao in doacoes %}
+      <option value="{{ doacao.id }}">{{ doacao.item }} · saldo {{ doacao.estoque }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="quantidade">Quantidade</label>
+    <input id="quantidade" name="quantidade" type="number" min="1" value="1" required>
+
+    <label for="voluntario">Voluntário responsável</label>
+    <input id="voluntario" name="voluntario">
+
+    <button type="submit">Registrar atendimento</button>
+  </form>
+</section>
+
+<section>
+  <h2>Últimos atendimentos</h2>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Data</th>
+        <th scope="col">Família</th>
+        <th scope="col">Item</th>
+        <th scope="col">Quantidade</th>
+        <th scope="col">Voluntário</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for atendimento in atendimentos %}
+      <tr>
+        <td>{{ atendimento.criado_em[:10] }}</td>
+        <td>{{ atendimento.nome_responsavel }}</td>
+        <td>{{ atendimento.item }}</td>
+        <td>{{ atendimento.quantidade }}</td>
+        <td>{{ atendimento.voluntario or "—" }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">Nenhum atendimento registrado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
