@@ -92,6 +92,32 @@ def criar_doacao(
     return RedirectResponse("/doacoes", status_code=303)
 
 
+@app.get("/atendimentos", response_class=HTMLResponse)
+def pagina_atendimentos(request: Request, conn: sqlite3.Connection = Depends(get_db)):
+    return templates.TemplateResponse(
+        request,
+        "atendimentos.html",
+        {
+            **_contexto(request, conn),
+            "familias": repositorio.listar_familias(conn),
+            "doacoes": repositorio.listar_doacoes(conn),
+            "atendimentos": repositorio.listar_atendimentos(conn),
+        },
+    )
+
+
+@app.post("/atendimentos")
+def criar_atendimento(
+    familia_id: int = Form(...),
+    doacao_id: int = Form(...),
+    quantidade: int = Form(1),
+    voluntario: str = Form(""),
+    conn: sqlite3.Connection = Depends(get_db),
+):
+    repositorio.criar_atendimento(conn, familia_id, doacao_id, quantidade, voluntario)
+    return RedirectResponse("/atendimentos", status_code=303)
+
+
 @app.get("/dashboard", response_class=HTMLResponse)
 def pagina_dashboard(request: Request, conn: sqlite3.Connection = Depends(get_db)):
     return templates.TemplateResponse(request, "dashboard.html",
